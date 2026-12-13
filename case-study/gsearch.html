@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC8ElEQVR4nO2Wy2tcZRjGf+/3fWcmM3OmTQdpTNXYi6XVQkpKEYMXrBtXrirqquDChZZScKkbA1a66MJNVy0Uiu4Kgis3lUopaq2l3q9UgpTc2kzmlpk5l+91MQbEbs4JCUXJ9wec58f7Pu/zHKnWtiv38Jl7Kb5qABEwRlBV0lTxqlgjGJH1BxAR0lRpL8cUC5bhTQWGCpalZkS3n5CXweUThyhOCUuO55/YRrMTYwTGRkMeHg25cHGaX6cbBIFBMzor8wQESFOlMuR49/UJ5uo9Ll2f4/KNec59/DsLi12Ov7yXXpTmWkVmAGOFTifm1RcewRrhypczVMuOQmAplxynL/zCtZ/uUNtUJEn92gOggAjju7dwa2EZE1gAvCoiQiGwfPH9bayVzOOHnB6Agfkm9tTwongFI4JXJbDCz9MNjAjGrMMKFLDW8NFnf/Lk+FaOvrSXRr1HlHicFRRwVnJfQWYA75WwHPDpVzNMnf2Gd17bz+m3JxkOA+qNCBEQ8ueA5I1iEWh1Eg4dHOG9Nw4wHAacPP8DH35yE2eFgrP4HCbIDQBgjdDsxFRKjqMv7uH4K49y6etZ3nz/GvVWRDHIDrEqgBWIJFXarT6TEyN8MPUU3/5W58jUlb8vJtt3ckXxPw2WesUYqNVKfH59jmOnrvL0xAjPHrifdjfGZryETAArEfzQ1grbR0Oi2CMyuPck8VQ3F7l8Y56bt1rsejBEU137CaysdHz3FvpRirMDBWXQjFHsaS0nzNd7A+K17AJVCJxhdrHL4UNj7HggZHGxi1dFFRrNPju2hSz3Ei5enaFcdplNmHkCzhoa7Zjp2Q5n3prkmYOjVMsBlZLjsZ3DHH5ujBPnvuNOo0/gsrdh7iuIYs/j++5j387N3F7q0+zEpKny4x9LLCz1qZQc3q9jDohAu5vgU6VYsCADIxYDSxCYXOKQu4wGfqiWAwQYaClDBYt6zS2+KgDgLiHN07//ev/Nv+INgA2ADYD/FcBfJD0yaw+dcUMAAAAASUVORK5CYII=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <title>GSearch: CAD Model Search Aggregator | Swagat Baghel</title>
 <meta name="description" content="GSearch is a CAD model search aggregator by Swagat Baghel (IIT BHILAI), rebuilt in Next.js 15, searching multiple CAD libraries from one place. Live on GitHub Pages.">
@@ -35,27 +35,44 @@
 </script>
 </head>
 <body>
-<div class="wrap">
-<nav class="mainnav reveal-load" style="--d:.02s" aria-label="Main"><ul><li><a class="sweep" href="/">home</a></li><li><a class="sweep" href="/about.html">about</a></li><li><a class="sweep" href="/#work">work</a></li><li><a class="sweep" href="/playground.html">playground</a></li></ul></nav>
+<header class="topnav"><div class="wrap">
+<a class="logo" href="/">SB<em>.</em></a>
+<ul class="navlinks">
+<li><a href="/#work">Work</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/playground.html">Playground</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a class="btn nav-cta" href="mailto:swagatb@iitbhilai.ac.in">Let's talk <span class="arr">&#8594;</span></a>
+</div></header>
 <main>
 
-<p class="reveal-load" style="--d:.05s;margin-top:56px"><a class="backlink sweep" href="/#work">&#8592; selected work</a></p>
-<h1 class="reveal-load" style="--d:.12s;margin-top:18px">GSearch</h1>
-<p class="reveal-load" style="--d:.2s"><em>interactive web app</em></p>
-<p class="reveal-load" style="--d:.28s">GSearch is a CAD aggregator for mechanical components: one search across scattered component libraries, rebuilt in Next.js 15 and live on GitHub Pages. It came out of Swagat's own frustration hunting parts for the Team Agnishul race car.</p>
-<div class="metric io"><div><b>Next.js 15</b><span>rebuilt stack</span></div><div><b>Live</b><span>on GitHub Pages</span></div><div><b>1</b><span>search for scattered CAD libraries</span></div></div>
-<h2 class='io'>The problem</h2><p class='io'>Mechanical components live in dozens of vendor libraries, each with its own search. Finding one part means opening many sites and repeating the same query.</p><h2 class='io'>What was built</h2><p class='io'>A single aggregator interface over those libraries, designed by someone who actually searches for parts under deadline, then rebuilt properly in Next.js 15.</p>
-<p class='io'><a class='sweep' href='https://swagat27.github.io/gsearch/'>Open GSearch</a></p><p class='io'><a class='sweep' href='https://github.com/swagat27'>More projects on GitHub</a></p>
-
-<h2 class="io">Questions</h2>
-<p class="io"><b>What is GSearch?</b> GSearch is a CAD aggregator that searches multiple CAD model libraries from a single place.</p>
-<p class="io"><b>Who built GSearch?</b> GSearch was built by Swagat Baghel, a final-year B.Tech Mechanical Engineering student at IIT BHILAI, and rebuilt in Next.js 15.</p>
-</main>
-<footer class="io">
-<nav aria-label="navigate"><span class="flabel">navigate</span> <a class="sweep px" href="/">(home)</a> <a class="sweep px" href="/playground.html">(playground)</a> <a class="sweep px" href="/#work">(selected work)</a></nav>
-<nav aria-label="lets talk"><span class="flabel">let's talk</span> <a class="sweep px" href="https://www.linkedin.com/in/swagat-baghel">(linkedin)</a> <a class="sweep px" href="mailto:swagatb@iitbhilai.ac.in">(mail)</a> <a class="sweep px" href="https://github.com/swagat27">(github)</a></nav>
-</footer>
+<section class="page-head"><div class="wrap">
+<p class="reveal-load" style="--d:.05s"><a class="backlink" href="/#work">&#8592; Selected work</a></p>
+<h1 class="reveal-load" style="--d:.12s">GSearch</h1>
+<p class="tagline reveal-load" style="--d:.18s;color:var(--pink)">Interactive web app</p>
+<div class="prose">
+<p class="reveal-load" style="--d:.25s;margin-top:22px">GSearch is a CAD aggregator for mechanical components: one search across scattered component libraries, rebuilt in Next.js 15 and live on GitHub Pages. It came out of Swagat's own frustration hunting parts for the Team Agnishul race car.</p>
+<div class="metrics io"><div class="metric"><b>Next.js 15</b><span>rebuilt stack</span></div><div class="metric"><b>Live</b><span>on GitHub Pages</span></div><div class="metric"><b>1</b><span>search for scattered CAD libraries</span></div></div>
+<h2 class="io">The problem</h2><p class="io">Mechanical components live in dozens of vendor libraries, each with its own search. Finding one part means opening many sites and repeating the same query.</p><h2 class="io">What was built</h2><p class="io">A single aggregator interface over those libraries, designed by someone who actually searches for parts under deadline, then rebuilt properly in Next.js 15.</p>
+<div class="linkrow io"><a class="btn" href="https://swagat27.github.io/gsearch/">Open GSearch <span class="arr">&#8594;</span></a><a class="btn" href="https://github.com/swagat27">More projects on GitHub <span class="arr">&#8594;</span></a></div>
+<div class="qa io"><h2>Questions</h2>
+<p><b>What is GSearch?</b> GSearch is a CAD aggregator that searches multiple CAD model libraries from a single place.</p>
+<p><b>Who built GSearch?</b> GSearch was built by Swagat Baghel, a final-year B.Tech Mechanical Engineering student at IIT BHILAI, and rebuilt in Next.js 15.</p>
 </div>
+</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap" style="display:contents">
+<span>&copy; 2026 Swagat Baghel. All rights reserved.</span>
+<nav aria-label="Footer">
+<a href="/">Home</a><a href="/about.html">About</a><a href="/#work">Work</a>
+<a href="/playground.html">Playground</a><a href="https://www.linkedin.com/in/swagat-baghel">LinkedIn</a>
+<a href="https://github.com/swagat27">GitHub</a>
+</nav>
+<span>Bengaluru, India</span>
+</div></footer>
 <script src="/assets/app.js"></script>
 </body>
 </html>
