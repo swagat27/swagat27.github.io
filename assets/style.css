@@ -647,3 +647,24 @@ body{background:var(--cream)}
   }
   .stats{margin-top:34px}
 }
+
+/* editorial minimal landing, one calm screen */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px}
+.hero .badge{background:transparent;border:none;box-shadow:none;padding:0;color:#6d28d9;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.hero-quote{font-size:clamp(20px,2.6vw,27px);font-weight:550;line-height:1.4;max-width:36ch;margin-top:30px;color:#4a4234}
+.hero-quote mark{background:none;color:var(--ink);font-weight:800}
+.hero-id{margin-top:26px;font-size:15.5px;color:var(--ink2);font-weight:600;letter-spacing:.01em}
+.landing-cta{margin-top:38px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.landing-cta .btn{box-shadow:none}
+.landing-cta .btn.ghost{background:transparent;border:1px solid rgba(22,19,14,.55)}
+.landing-cta .btn.ghost:hover{background:rgba(22,19,14,.05)}
+.text-link{font-weight:800;text-decoration:none;color:var(--ink);padding:12px 6px}
+.text-link:hover{color:#6d28d9}
+@media(max-width:760px){
+  .hero{padding:104px 0 64px;align-items:flex-start}
+  .hero-quote{font-size:20px}
+  .landing-cta{flex-direction:row;align-items:center}
+  .landing-cta .btn{min-height:50px;padding:13px 20px}
+  .landing-cta .btn.ghost{border:1px solid rgba(22,19,14,.55);min-height:50px}
+}
