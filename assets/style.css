@@ -746,3 +746,55 @@ footer.site.mega-footer{
   .logo-mark{width:28px;height:28px;font-size:11px}
   .nav-cta{padding:9px 13px;font-size:13px}
 }
+
+/* page mascot */
+.mascot{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mascot.hidden{display:none}
+.mascot-bubble{
+  max-width:230px;background:rgba(255,255,255,.82);color:var(--ink);
+  border:1px solid rgba(22,19,14,.1);border-radius:18px 18px 4px 18px;
+  padding:11px 15px;font-size:13.5px;font-weight:650;line-height:1.4;
+  box-shadow:0 18px 42px rgba(74,52,20,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  opacity:0;transform:translateY(6px) scale(.97);pointer-events:none;
+  transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.mascot-bubble.show{opacity:1;transform:none}
+.mascot-body{
+  position:relative;width:62px;height:62px;border-radius:22px;border:none;cursor:pointer;
+  background:var(--ink);box-shadow:0 18px 40px rgba(22,19,14,.3),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .45s var(--ease);
+}
+.mascot-body:hover{transform:translateY(-3px) rotate(-2deg)}
+.mascot-body.hop{animation:mascot-hop .55s var(--ease)}
+@keyframes mascot-hop{0%{transform:none}40%{transform:translateY(-12px) rotate(3deg)}100%{transform:none}}
+.mascot-eye{
+  position:absolute;top:20px;width:13px;height:13px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;transition:transform .15s;
+}
+.mascot-eye.left{left:15px}.mascot-eye.right{right:15px}
+.mascot-body.blink .mascot-eye{transform:scaleY(.12)}
+.mascot-pupil{width:6px;height:6px;border-radius:50%;background:var(--ink);transition:transform .18s ease-out}
+.mascot-smile{
+  position:absolute;left:50%;bottom:15px;width:18px;height:9px;
+  border-bottom:3px solid var(--yellow);border-radius:0 0 18px 18px;transform:translateX(-50%);
+}
+.mascot-dot{
+  position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;
+  background:var(--yellow);border:3px solid var(--cream);
+}
+.mascot-close{
+  position:absolute;top:-34px;right:-4px;width:22px;height:22px;border-radius:50%;
+  border:1px solid rgba(22,19,14,.14);background:rgba(255,255,255,.85);color:var(--ink2);
+  font-size:14px;line-height:1;cursor:pointer;opacity:0;transition:opacity .3s;
+}
+.mascot:hover .mascot-close,.mascot:focus-within .mascot-close{opacity:1}
+@media(max-width:760px){
+  .mascot{right:16px;bottom:16px}
+  .mascot-body{width:56px;height:56px;border-radius:20px}
+  .mascot-bubble{max-width:200px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mascot-body.hop{animation:none}
+  .mascot-bubble,.mascot-body{transition:none}
+}

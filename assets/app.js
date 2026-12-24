@@ -21,3 +21,61 @@
   }
   setTimeout(function(){ els.forEach(show); }, 6000);
 })();
+
+// page mascot: eyes follow the pointer, blinks, talks on tap
+(function(){
+  var lines=[
+    "Hi, I am S. Swagat's tiny sidekick.",
+    "Curiosity built the engineer.",
+    "Conviction is building the rest.",
+    "Tap About me to explore more.",
+    "Projects live on GitHub.",
+    "Myntra, July 2027. Big year."
+  ];
+  var wrap=document.createElement('div');
+  wrap.className='mascot';
+  wrap.innerHTML=
+    '<div class="mascot-bubble" role="status" aria-live="polite"></div>'+
+    '<button class="mascot-body" type="button" aria-label="Chat with the page mascot">'+
+      '<span class="mascot-eye left"><span class="mascot-pupil"></span></span>'+
+      '<span class="mascot-eye right"><span class="mascot-pupil"></span></span>'+
+      '<span class="mascot-smile"></span>'+
+      '<span class="mascot-dot"></span>'+
+    '</button>'+
+    '<button class="mascot-close" type="button" aria-label="Hide mascot">&times;</button>';
+  document.body.appendChild(wrap);
+  var bubble=wrap.querySelector('.mascot-bubble');
+  var body=wrap.querySelector('.mascot-body');
+  var pupils=wrap.querySelectorAll('.mascot-pupil');
+  var idx=0, timer=null;
+  function say(text){
+    bubble.textContent=text;
+    bubble.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){ bubble.classList.remove('show'); }, 3400);
+  }
+  setTimeout(function(){ say(lines[0]); }, 1200);
+  body.addEventListener('click',function(){
+    idx=(idx+1)%lines.length;
+    say(lines[idx]);
+    body.classList.remove('hop'); void body.offsetWidth; body.classList.add('hop');
+  });
+  wrap.querySelector('.mascot-close').addEventListener('click',function(){
+    wrap.classList.add('hidden');
+  });
+  function look(x,y){
+    var r=body.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var dx=Math.max(-3,Math.min(3,(x-cx)/60));
+    var dy=Math.max(-2.5,Math.min(2.5,(y-cy)/60));
+    pupils.forEach(function(p){ p.style.transform='translate('+dx+'px,'+dy+'px)'; });
+  }
+  window.addEventListener('pointermove',function(e){ look(e.clientX,e.clientY); },{passive:true});
+  window.addEventListener('touchmove',function(e){
+    if(e.touches[0]) look(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:true});
+  setInterval(function(){
+    body.classList.add('blink');
+    setTimeout(function(){ body.classList.remove('blink'); },160);
+  }, 4200);
+})();
