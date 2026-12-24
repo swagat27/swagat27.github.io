@@ -798,3 +798,27 @@ footer.site.mega-footer{
   .mascot-body.hop{animation:none}
   .mascot-bubble,.mascot-body{transition:none}
 }
+
+/* custom cursor */
+.cursor-dot,.cursor-ring{
+  position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;
+  opacity:0;transition:opacity .3s;
+}
+body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{opacity:1}
+.cursor-dot{width:8px;height:8px;background:var(--ink)}
+.cursor-ring{
+  width:36px;height:36px;border:1.5px solid rgba(22,19,14,.55);
+  background:rgba(250,204,21,.08);
+  transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s;
+}
+.cursor-ring.cursor-hover{
+  width:58px;height:58px;background:rgba(250,204,21,.22);border-color:rgba(22,19,14,.8);
+}
+.cursor-ring.cursor-down{width:26px;height:26px;background:rgba(109,40,217,.18)}
+.cursor-dot.cursor-hover{background:#6d28d9}
+@media(pointer:fine){
+  .has-custom-cursor,.has-custom-cursor a,.has-custom-cursor button{cursor:none}
+}
+@media(pointer:coarse){
+  .cursor-dot,.cursor-ring{display:none}
+}

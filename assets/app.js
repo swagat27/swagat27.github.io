@@ -79,3 +79,32 @@
     setTimeout(function(){ body.classList.remove('blink'); },160);
   }, 4200);
 })();
+
+// custom cursor: dot with trailing ring, desktop pointers only
+(function(){
+  if(!window.matchMedia('(pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var dot=document.createElement('div'); dot.className='cursor-dot';
+  var ring=document.createElement('div'); ring.className='cursor-ring';
+  document.body.appendChild(dot); document.body.appendChild(ring);
+  document.documentElement.classList.add('has-custom-cursor');
+  var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
+  window.addEventListener('pointermove',function(e){
+    x=e.clientX; y=e.clientY;
+    dot.style.transform='translate('+(x-4)+'px,'+(y-4)+'px)';
+    document.body.classList.add('cursor-on');
+  },{passive:true});
+  (function loop(){
+    rx+=(x-rx)*.16; ry+=(y-ry)*.16;
+    ring.style.transform='translate('+(rx-ring.offsetWidth/2)+'px,'+(ry-ring.offsetHeight/2)+'px)';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('pointerover',function(e){
+    var t=e.target.closest('a,button,.frow,.skill,.award,.role');
+    ring.classList.toggle('cursor-hover',!!t);
+    dot.classList.toggle('cursor-hover',!!t);
+  });
+  document.addEventListener('pointerdown',function(){ ring.classList.add('cursor-down'); });
+  document.addEventListener('pointerup',function(){ ring.classList.remove('cursor-down'); });
+  document.addEventListener('mouseleave',function(){ document.body.classList.remove('cursor-on'); });
+})();
