@@ -487,3 +487,5 @@ body{
 .hero-links a:active{transform:translateY(0) scale(.98)}
 .hero .stats{margin-top:44px}
 @media(max-width:640px){.hero-links{gap:8px}.hero-links a{padding:10px 14px;font-size:13.5px}}
+.featured-links{margin-top:12px}
+.featured-links a{font-size:13px;padding:9px 15px;background:rgba(255,255,255,.34)}
