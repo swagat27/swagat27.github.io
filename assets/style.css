@@ -614,3 +614,36 @@ h1.mega,.big,.contact h2{overflow-wrap:break-word}
   .stat b{font-size:20px}
   .frow{padding:17px 16px}
 }
+
+/* premium calm pass, flat cream, decluttered phone hero */
+body{background:var(--cream)}
+.marquee{background:var(--ink)}
+@media(max-width:760px){
+  .hero{padding-top:112px;padding-bottom:64px}
+  .wrap{padding-left:22px;padding-right:22px}
+  .nav-cta{min-height:44px;display:inline-flex;align-items:center}
+  .badge{font-size:11px;letter-spacing:.08em;padding:9px 14px;white-space:nowrap}
+  h1.mega{margin-top:26px}
+  .hero-quote{font-size:23px;font-weight:600;line-height:1.35;margin-top:26px}
+  .hero-sub{font-size:16px;line-height:1.65;margin-top:22px}
+  .hero-cta{margin-top:30px;flex-direction:column;align-items:stretch;gap:6px}
+  .hero-cta .btn{min-height:52px;justify-content:center}
+  .hero-cta .btn.ghost{background:transparent;border:none;box-shadow:none;min-height:44px;font-weight:700}
+  .thread{margin-top:56px}
+  .thread-line{font-size:18px;line-height:1.55}
+  .thread-line b{color:var(--ink)}
+  .thread-line .c-violet{color:#6d28d9}
+  .featured-rows{gap:10px;margin-top:34px}
+  .frow{background:rgba(255,255,255,.72);color:var(--ink);border:1px solid rgba(22,19,14,.08);
+    border-left:4px solid var(--ink);box-shadow:0 10px 28px rgba(74,52,20,.07);padding:20px 22px}
+  .frow small{color:var(--ink2);opacity:1}
+  .f-violet{border-left-color:#6d28d9}.f-pink{border-left-color:#db2777}.f-teal{border-left-color:#0f766e}
+  .frow-arrow{background:rgba(22,19,14,.05);border-color:rgba(22,19,14,.1)}
+  .hero-dock{margin-top:34px;padding:22px}
+  .hero-dock .hero-links{gap:9px}
+  .hero-dock .hero-links a{
+    min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;
+    background:rgba(255,255,255,.75);border:1px solid rgba(22,19,14,.09);font-size:14px;
+  }
+  .stats{margin-top:34px}
+}
