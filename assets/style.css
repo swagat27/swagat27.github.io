@@ -954,3 +954,31 @@ footer.site.mega-footer{padding:80px 0 32px}
   .footer-grid{gap:32px 24px}
   .mascot{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+
+/* real overflow fix: nav flex, measured at 320-1280px */
+.topnav .wrap{display:flex;align-items:center;gap:12px}
+.topnav .logo{flex:none}
+.topnav .navlinks{margin-left:auto}
+.topnav .theme-toggle{margin-left:0;margin-right:0;flex:none}
+.topnav .nav-cta{margin-left:0;flex:none}
+@media(max-width:900px){
+  .topnav .navlinks{display:none}
+  .topnav .theme-toggle{margin-left:auto}
+}
+@media(max-width:480px){
+  .topnav .wrap{gap:8px}
+  .topnav .logo{font-size:15px}
+  .topnav .nav-cta{padding:10px 14px;font-size:13.5px}
+  .tt-track{width:54px;height:30px}
+  .tt-orb{width:22px;height:22px}
+  .theme-toggle.is-dark .tt-orb{transform:translateX(24px) rotate(24deg)}
+}
+@media(max-width:400px){
+  .topnav .logo{font-size:0;gap:0}
+  .topnav .logo-mark{font-size:12px}
+}
+.pixels{max-width:100%}
+@media(max-width:560px){
+  .pixels{grid-template-columns:repeat(16,minmax(0,1fr));width:100%}
+  .pixels button{width:100%;aspect-ratio:1;height:auto}
+}
