@@ -973,7 +973,13 @@ footer.site.mega-footer{padding:80px 0 32px}
   .tt-orb{width:22px;height:22px}
   .theme-toggle.is-dark .tt-orb{transform:translateX(24px) rotate(24deg)}
 }
-@media(max-width:400px){
+@media(max-width:430px){
+  .topnav .logo{font-size:14px;gap:7px}
+  .topnav .logo-mark{width:30px;height:30px;font-size:11px}
+  .topnav .nav-cta{padding:10px 12px;font-size:13px}
+  .topnav .nav-cta .arr{display:none}
+}
+@media(max-width:360px){
   .topnav .logo{font-size:0;gap:0}
   .topnav .logo-mark{font-size:12px}
 }
