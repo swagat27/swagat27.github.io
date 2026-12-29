@@ -822,3 +822,80 @@ body.cursor-on .cursor-dot,body.cursor-on .cursor-ring{opacity:1}
 @media(pointer:coarse){
   .cursor-dot,.cursor-ring{display:none}
 }
+
+/* day / night toggle, sun to moon */
+.theme-toggle{
+  margin-left:auto;margin-right:12px;border:none;background:none;cursor:pointer;padding:4px;
+  -webkit-tap-highlight-color:transparent;
+}
+.navlinks+.theme-toggle{margin-left:18px}
+.tt-track{
+  position:relative;display:block;width:64px;height:34px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(120deg,#7dd3fc,#bae6fd 55%,#fef3c7);
+  box-shadow:inset 0 2px 6px rgba(22,19,14,.18),0 8px 22px rgba(74,52,20,.16);
+  transition:background .7s var(--ease);
+}
+.tt-stars{
+  position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease);
+  background:
+    radial-gradient(2px 2px at 14px 10px,#fff,transparent 60%),
+    radial-gradient(1.6px 1.6px at 26px 22px,#fff,transparent 60%),
+    radial-gradient(1.8px 1.8px at 38px 8px,#fff,transparent 60%),
+    radial-gradient(1.4px 1.4px at 48px 20px,#fff,transparent 60%);
+}
+.tt-orb{
+  position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fde68a,#f59e0b);
+  box-shadow:0 0 14px rgba(245,158,11,.75),inset -3px -3px 6px rgba(180,83,9,.35);
+  transition:transform .7s var(--ease),background .7s var(--ease),box-shadow .7s var(--ease);
+}
+.tt-crater{position:absolute;border-radius:50%;background:rgba(100,116,139,.35);opacity:0;transition:opacity .5s}
+.tt-crater.c1{width:7px;height:7px;left:6px;top:7px}
+.tt-crater.c2{width:5px;height:5px;right:5px;bottom:6px}
+.theme-toggle.is-dark .tt-track{background:linear-gradient(120deg,#0b1026,#1e293b 60%,#334155)}
+.theme-toggle.is-dark .tt-stars{opacity:1}
+.theme-toggle.is-dark .tt-orb{
+  transform:translateX(30px) rotate(24deg);
+  background:radial-gradient(circle at 35% 35%,#f8fafc,#cbd5e1);
+  box-shadow:0 0 14px rgba(226,232,240,.65),inset -3px -3px 6px rgba(100,116,139,.4);
+}
+.theme-toggle.is-dark .tt-crater{opacity:1}
+.theme-toggle:active .tt-orb{scale:.92}
+@media(max-width:760px){.theme-toggle{margin-left:auto}.tt-track{width:58px;height:32px}.theme-toggle.is-dark .tt-orb{transform:translateX(26px) rotate(24deg)}}
+
+/* dark theme */
+html[data-theme="dark"]{
+  --cream:#0d1220;--cream2:#131a2e;--ink:#f5eedd;--ink2:#b8b09a;--line:#f5eedd;
+}
+html[data-theme="dark"] body{background:#0d1220;color:var(--ink);transition:background .7s var(--ease),color .7s var(--ease)}
+body{transition:background .7s var(--ease),color .7s var(--ease)}
+html[data-theme="dark"] .topnav.scrolled{background:rgba(13,18,32,.88)}
+html[data-theme="dark"] .navlinks{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .logo-mark{background:#f5eedd;color:#0d1220}
+html[data-theme="dark"] .hero-quote{color:#cfc7ae}
+html[data-theme="dark"] .hero-quote mark{color:var(--ink)}
+html[data-theme="dark"] .btn{background:#f5eedd;color:#0d1220}
+html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .landing-cta .btn.ghost{
+  background:transparent;color:var(--ink);border-color:rgba(245,238,221,.55)}
+html[data-theme="dark"] .text-link{color:var(--ink)}
+html[data-theme="dark"] .stats,html[data-theme="dark"] .github-card,html[data-theme="dark"] .band,
+html[data-theme="dark"] .award,html[data-theme="dark"] .role,html[data-theme="dark"] .skill,
+html[data-theme="dark"] .hero-dock,html[data-theme="dark"] .card{
+  background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 46px rgba(0,0,0,.35)!important;color:var(--ink);
+}
+html[data-theme="dark"] .frow{background:rgba(255,255,255,.055);color:var(--ink);border-color:rgba(255,255,255,.13)}
+html[data-theme="dark"] .frow small{color:var(--ink2)}
+html[data-theme="dark"] .hero-dock .hero-links a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--ink)}
+html[data-theme="dark"] .thread-line b{color:var(--ink)}
+html[data-theme="dark"] .marquee{background:#f5eedd;color:#0d1220}
+html[data-theme="dark"] footer.site.mega-footer{background:#080c16}
+html[data-theme="dark"] .mascot-bubble{background:rgba(19,26,46,.9);color:var(--ink);border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .mascot-body{background:#f5eedd}
+html[data-theme="dark"] .mascot-eye{background:#0d1220}
+html[data-theme="dark"] .mascot-pupil{background:#f5eedd}
+html[data-theme="dark"] .cursor-dot{background:#f5eedd}
+html[data-theme="dark"] .cursor-ring{border-color:rgba(245,238,221,.6)}
+html[data-theme="dark"] .seo,html[data-theme="dark"] .role p,html[data-theme="dark"] .award p,
+html[data-theme="dark"] .lede,html[data-theme="dark"] .org{color:var(--ink2)}
+html[data-theme="dark"] .stat{border-color:rgba(255,255,255,.12)}

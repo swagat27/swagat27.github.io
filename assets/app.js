@@ -108,3 +108,32 @@
   document.addEventListener('pointerup',function(){ ring.classList.remove('cursor-down'); });
   document.addEventListener('mouseleave',function(){ document.body.classList.remove('cursor-on'); });
 })();
+
+// day / night toggle: sun turns into moon, whole mood shifts
+(function(){
+  var saved=null;
+  try{ saved=localStorage.getItem('swagat-theme'); }catch(e){}
+  if(saved==='dark') document.documentElement.setAttribute('data-theme','dark');
+  var nav=document.querySelector('.topnav .wrap')||document.querySelector('.topnav');
+  if(!nav) return;
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='theme-toggle';
+  btn.setAttribute('aria-label','Toggle day and night theme');
+  btn.innerHTML='<span class="tt-track"><span class="tt-stars"></span><span class="tt-orb"><span class="tt-crater c1"></span><span class="tt-crater c2"></span></span></span>';
+  var cta=nav.querySelector('.nav-cta');
+  if(cta) nav.insertBefore(btn,cta); else nav.appendChild(btn);
+  function sync(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    btn.classList.toggle('is-dark',dark);
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+  }
+  sync();
+  btn.addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')!=='dark';
+    if(dark) document.documentElement.setAttribute('data-theme','dark');
+    else document.documentElement.removeAttribute('data-theme');
+    try{ localStorage.setItem('swagat-theme',dark?'dark':'light'); }catch(e){}
+    sync();
+  });
+})();
